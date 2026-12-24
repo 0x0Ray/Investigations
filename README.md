@@ -4,9 +4,9 @@
 
 This repository contains documented cybersecurity investigations completed through hands-on labs, community exercises, and practical case scenarios.
 
-The objective is to demonstrate how I approach security investigations from initial alert or suspicious activity through evidence gathering, analysis, validation, and conclusion. Each investigation is structured to show the reasoning, tools, queries, and evidence used throughout the process.
+The objective is to demonstrate how I approach security investigations from initial alert or suspicious activity through evidence gathering, analysis, validation, and conclusion.
 
-Where applicable, investigation findings are mapped to **MITRE ATT&CK** techniques and updated based on feedback received from the **MyDFIR SOC Community**.
+Where applicable, findings are mapped to **MITRE ATT&CK** techniques and updated based on feedback received from the **MyDFIR SOC Community**.
 
 ## Skills Demonstrated
 
@@ -21,50 +21,75 @@ Where applicable, investigation findings are mapped to **MITRE ATT&CK** techniqu
 - Incident documentation and reporting
 - Root cause and impact analysis
 
-## Tools Used
+## Investigation Methodology
 
-Tools may vary depending on the investigation and can include:
+Each investigation should follow the reporting structure below.
 
-- SIEM platforms such as Splunk and Elastic
-- Microsoft Defender XDR / Microsoft Defender for Endpoint
-- Wireshark and network analysis tools
-- VirusTotal, Shodan, and other threat intelligence sources
-- KQL and SPL for log analysis
-- Digital forensic and investigation tools used during labs
+### Findings
 
-## Investigation Structure
+Summarise the key findings identified during the investigation.
 
-Each investigation should document:
+Focus on what was discovered, including suspicious activity, affected systems or users, indicators of compromise, and other relevant evidence.
 
-1. **Case Summary**  
-   Brief description of the alert, incident, or suspicious activity being investigated.
+### Investigation Summary
 
-2. **Initial Indicators**  
-   Key alerts, IOCs, behaviours, or evidence that triggered the investigation.
+Provide a concise explanation of what happened based on the available evidence.
 
-3. **Investigation & Analysis**  
-   Investigation steps, queries, log analysis, endpoint activity, network traffic, and other evidence reviewed.
+The summary should allow someone unfamiliar with the investigation to quickly understand the incident or activity being analysed.
 
-4. **MITRE ATT&CK Mapping**  
-   Relevant techniques and sub-techniques identified during the investigation.
+### Who, What, When, Where, Why, How
 
-5. **Findings**  
-   Key observations and conclusions based on the available evidence.
+Answer as many of the following questions as the available evidence allows:
 
-6. **Impact Assessment**  
-   Assessment of affected systems, users, accounts, or data where applicable.
+- **Who** — Who was involved or affected?
+- **What** — What happened?
+- **When** — When did the activity occur, and is it still happening? Include the relevant timezone.
+- **Where** — Where in the environment did the activity occur? For example, endpoint, server, account, network segment, application, or cloud environment.
+- **Why** — Why did the activity occur? Include the likely objective or root cause where known.
+- **How** — How did the activity happen? Describe the attack path, technique, vulnerability, credential compromise, or other method where identified.
 
-7. **Remediation / Recommendations**  
-   Recommended containment, remediation, monitoring, or preventive actions.
+If any of these cannot be determined from the available evidence, this should be clearly stated rather than assumed.
 
-8. **Lessons Learned**  
-   Key takeaways, community feedback, and improvements identified from the investigation.
+### Investigation & Evidence
+
+Document the investigation steps and supporting evidence used to reach the findings.
+
+This may include:
+
+- SIEM queries
+- Endpoint telemetry
+- Authentication activity
+- Process and command-line activity
+- Network traffic
+- PCAP analysis
+- File or hash analysis
+- Threat intelligence enrichment
+- Screenshots
+- Timeline analysis
+
+Where relevant, suspicious behaviours should also be mapped to **MITRE ATT&CK** techniques and sub-techniques.
+
+### Recommendations
+
+Document the actions that should be taken to reduce risk, contain the activity, remediate affected systems, or prevent recurrence.
+
+Recommendations may include:
+
+- Containment actions
+- Credential resets or revocation
+- Endpoint remediation
+- Vulnerability remediation
+- Network or firewall changes
+- Detection improvements
+- Additional monitoring
+- Security control improvements
+- User or administrator follow-up
 
 ## Evidence & Screenshots
 
 Screenshots, queries, logs, and other supporting evidence should be included throughout the investigation where relevant.
 
-Each screenshot should include a short explanation describing what it shows and why it is important to the investigation.
+Each screenshot should include a short explanation describing what it shows and why it is relevant to the investigation.
 
 Example:
 
