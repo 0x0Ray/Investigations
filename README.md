@@ -6,7 +6,7 @@ This repository contains documented cybersecurity investigations completed throu
 
 The objective is to demonstrate how I approach security investigations from initial alert or suspicious activity through evidence gathering, analysis, validation, and conclusion.
 
-Where applicable, findings are mapped to **MITRE ATT&CK** techniques and updated based on feedback received from the **MyDFIR SOC Community**.
+Where applicable, findings are mapped to **MITRE ATT&CK** techniques**.
 
 ## Skills Demonstrated
 
@@ -49,6 +49,10 @@ Answer as many of the following questions as the available evidence allows:
 - **How** — How did the activity happen? Describe the attack path, technique, vulnerability, credential compromise, or other method where identified.
 
 If any of these cannot be determined from the available evidence, this should be clearly stated rather than assumed.
+
+### Tools Used
+
+- Various tools
 
 ### Investigation & Evidence
 
