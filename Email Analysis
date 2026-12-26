@@ -1,1 +1,158 @@
+## Investigation Methodology
 
+### Findings
+
+The investigation answered the six questions from the **Blue Team Labs Online — *The Planet's Prestige*** challenge:
+
+1. **Email service used by the malicious actor:** `mk.cz`  
+   Identified as the fake mailer web service used to send the email.
+
+2. **Reply-To email address:** Address under the `pastor.com` domain  
+   The `Reply-To` header did not match the spoofed `From` domain, `microapple.com`.  
+   > **Note:** The exact local-part of the email address was not fully legible and should be verified against the raw `.eml` file.
+
+3. **Filetype of the received attachment:** ZIP archive  
+   The attachment appeared as `puzzle to ca.pdf`, but examination of the file signature identified the ZIP magic bytes:
+
+   ```text
+   50 4B 03 04
+   ```
+
+4. **Name of the malicious actor:** **Pasto Nea**  
+   The name was identified from the `Author` metadata field using ExifTool and correlated with the `Reply-To` information.
+
+5. **Location of the attacker in this universe:** **The Martian Colony**  
+   This was identified by decoding Base64-encoded text hidden using white formatting on Sheet 3 of `money.xlsx`.
+
+6. **Probable C&C domain:** `pure.com`  
+   The lab walkthrough identified `pure.com` as the answer during the final Q&A recap.
+
+   > **Note:** Earlier email-header analysis referenced `pastor.com` in the `Reply-To` field. The exact C&C domain should therefore be verified against the raw `.eml` artifact before being treated as a confirmed IOC.
+
+*Ref 1: Blue Team Labs Online challenge prompt containing the six investigation questions.*
+
+---
+
+### Investigation Summary
+
+A suspicious email targeting an Army Major was analysed as part of the **Blue Team Labs Online — *The Planet's Prestige*** phishing investigation.
+
+The email impersonated `billjobs@microapple.com` and contained several indicators of suspicious activity, including a mismatch between the `From` and `Reply-To` addresses, failed SPF validation, Base64-encoded content, and an attachment masquerading as a PDF document.
+
+File-signature analysis confirmed that the attachment was actually a ZIP archive. Further inspection of the extracted contents identified an Excel workbook containing hidden Base64-encoded text.
+
+Metadata analysis using ExifTool identified **Pasto Nea** as the document author, while decoding the hidden spreadsheet content revealed **The Martian Colony** as the attacker's location within the fictional scenario.
+
+The investigation combined email-header analysis, encoding analysis, file-signature validation, spreadsheet inspection, and metadata examination to answer the six challenge questions.
+
+---
+
+### Who, What, When, Where, Why, How
+
+- **Who** — The target was an Army Major on Earth using the email address `themajoronearth@gmail.com`. The malicious actor was identified as **Pasto Nea**, while the email impersonated `billjobs@microapple.com`.
+
+- **What** — A spoofed phishing/extortion email containing a Base64-encoded message and a disguised malicious attachment was delivered to the target.
+
+- **When** — The email `Date` header recorded the activity as **January 26, 2021 at 14:11:18 EST**. Email header timestamps can potentially be manipulated, and the available evidence does not confirm whether the activity was ongoing.
+
+- **Where** — The email was delivered to the target's mailbox. Within the fictional scenario, the attacker's location was identified as **The Martian Colony**.
+
+- **Why** — The email presented itself as a ransom demand relating to abducted citizens. Hidden text within `money.xlsx` also referenced the beginning of a war with the Candians.
+
+- **How** — The malicious actor used several techniques to conceal or disguise the activity:
+
+  - Fake mailer service: `mk.cz`
+  - Failed SPF validation associated with `93.99.104.210`
+  - `From` and `Reply-To` mismatch
+  - Base64-encoded email content
+  - File-extension masquerading
+  - ZIP archive disguised as a PDF
+  - Hidden files within the archive
+  - White-on-white spreadsheet text
+  - Base64-encoded spreadsheet content
+  - Document metadata exposing the author's identity
+
+---
+
+### Tools Used
+
+- Notepad++
+- CyberChef
+- Gary Kessler's File Signatures
+- HxD
+- SquareX
+- ExifTool
+
+---
+
+### Investigation & Evidence
+
+| # | Investigation Question | Answer | Evidence Basis |
+|---|---|---|---|
+| 1 | Email service used by the malicious actor | `mk.cz` | Fake mailer service identified through email-header analysis |
+| 2 | Reply-To email address | Address under `pastor.com` | `From` and `Reply-To` header comparison |
+| 3 | Filetype of the received attachment | ZIP archive | Magic bytes `50 4B 03 04` identified in `puzzle to ca.pdf` |
+| 4 | Name of the malicious actor | **Pasto Nea** | `Author` metadata extracted using ExifTool |
+| 5 | Location of the attacker in this universe | **The Martian Colony** | Base64 text decoded from Sheet 3 of `money.xlsx` |
+| 6 | Probable C&C domain | `pure.com` | Identified during the walkthrough's final challenge-answer recap; requires verification against the raw artifact |
+
+#### Email Header Analysis
+
+The raw `.eml` file was examined to identify information relating to the sender, mail infrastructure, authentication results, and message routing.
+
+Several suspicious indicators were identified:
+
+- The email claimed to originate from:
+
+  ```text
+  billjobs@microapple.com
+  ```
+
+- The `Reply-To` address referenced a different domain:
+
+  ```text
+  pastor.com
+  ```
+
+- SPF validation failed.
+
+- The sending infrastructure was associated with the IP address:
+
+  ```text
+  93.99.104.210
+  ```
+
+- The `mk.cz` mailer service was identified as being involved in the delivery of the email.
+
+The mismatch between the apparent sender and `Reply-To` address increased the likelihood that the message was impersonating another identity.
+
+*Ref 2: Raw `.eml` headers showing sender, Reply-To, authentication results, and mail-routing information.*
+
+---
+
+#### Email Content Decoding
+
+The email body contained Base64-encoded content.
+
+CyberChef was used to decode the content and recover the readable message.
+
+Encoding alone does not indicate malicious activity, but in this case it formed part of a broader pattern of obfuscation within the phishing email.
+
+*Ref 3: Base64-encoded email content decoded using CyberChef.*
+
+---
+
+#### Attachment File-Type Analysis
+
+The attachment was presented as:
+
+```text
+puzzle to ca.pdf
+```
+
+The file extension suggested that the attachment was a PDF document.
+
+However, examination of the file header using HxD identified the following signature:
+
+```text
+50 4B 
