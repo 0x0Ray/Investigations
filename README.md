@@ -6,7 +6,7 @@ This repository contains documented cybersecurity investigations completed throu
 
 The objective is to demonstrate how I approach security investigations from initial alert or suspicious activity through evidence gathering, analysis, validation, and conclusion.
 
-Where applicable, findings are mapped to **MITRE ATT&CK** techniques**.
+Where applicable, findings are mapped to **MITRE ATT&CK** techniques.
 
 ## Skills Demonstrated
 
